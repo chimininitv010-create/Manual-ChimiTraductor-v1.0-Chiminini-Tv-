@@ -79,4 +79,24 @@ figcaption{color:var(--suave);font-size:.9rem;margin-top:8px}
   h1{font-size:1.65rem}
   .portada-titulo{font-size:1.9rem}
 }
-@media print{.indice,.menu-btn,.subir{display:none}.contenido{margin:0}body{background:#fff;color:#000}h1,h2,strong{color:#000}}
+.pdf-btn{display:block;text-align:center;text-decoration:none;width:100%;margin:0 0 10px;padding:8px 10px;background:var(--fondo);color:var(--dorado);
+  border:1px solid var(--borde);border-radius:6px;font:inherit;font-size:.9rem;cursor:pointer}
+.pdf-btn:hover{border-color:var(--dorado)}
+/* PDF: se imprime igual que en pantalla (fondo oscuro, mismos colores) */
+@page{size:A4;margin:0}
+@media print{
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html{background:none}
+  body{background:var(--fondo)}
+  .indice,.menu-btn,.subir,#visor{display:none!important}
+  .contenido{margin:0;padding:14mm;max-width:none;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+  .contenido>*{max-width:none}
+  html{scroll-behavior:auto}
+  body{font-size:15px}
+  h1{break-before:auto;break-after:avoid;margin-top:1.6em}
+  h2{break-after:avoid}
+  figure.captura,.nota,.pendiente{break-inside:avoid}
+  .portada{break-after:page}
+  .portada img{max-width:360px}
+  a{color:var(--azul)}
+}
