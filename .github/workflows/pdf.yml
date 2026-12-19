@@ -1,0 +1,47 @@
+name: Generar PDF del manual
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "style.css"
+      - "script.js"
+      - "imagenes/**"
+      - "tools/generar_pdf.py"
+  workflow_dispatch:   # permite ejecutarlo a mano desde la pestaña Actions
+
+permissions:
+  contents: write
+
+jobs:
+  pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+
+      - name: Instalar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar el navegador para generar el PDF
+        run: |
+          pip install playwright
+          playwright install --with-deps chromium
+
+      - name: Generar el PDF
+        run: python tools/generar_pdf.py
+
+      - name: Guardar el PDF en el repositorio
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add manual-chimitraductor.pdf
+          if git diff --cached --quiet; then
+            echo "El PDF no cambió."
+          else
+            git commit -m "Actualizar PDF del manual [skip ci]"
+            git push
+          fi
